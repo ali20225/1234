@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة عمل المعلم المتابع</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- إضافة إعدادات Tailwind المخصصة لاستخدام ألوان الهوية -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': '#9C3434', /* اللون العنابي من الشعار */
+                        'brand-gold': '#D4B27C', /* اللون الذهبي/البيج من الشعار */
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- تحميل خط Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* تطبيق الخط العربي الافتراضي */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            /* إضافة تمرير ناعم */
+            scroll-behavior: smooth;
+        }
+        
+        /* إخفاء السكرول بار الأولي مع الحفاظ على إمكانية التمرير */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+
+        /* تنسيق زر العودة للأعلى */
+        #scrollTopBtn {
+            display: none; /* مخفي افتراضيًا */
+            position: fixed;
+            bottom: 20px;
+            left: 20px; /* في النسخة العربية يكون على اليسار */
+            z-index: 99;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- الهيدر والعنوان الرئيسي - تم تغيير الخلفية إلى لون عنابي صلب -->
+    <header id="top" class="bg-brand-red text-white p-8 md:p-12 rounded-b-lg shadow-xl mb-10 relative">
+        
+        <div class="container mx-auto max-w-4xl text-center relative z-10">
+            <!-- معلومات المدرسة والمعلم -->
+            <p class="text-2xl md:text-3xl font-bold text-brand-gold mb-2">ثانوية النبلاء الأهلية</p>
+            <p class="text-lg md:text-xl text-gray-200 mb-6">المعلم المتابع: عبدالغني نصر النقيب</p>
+
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">خطة عمل المعلم المتابع</h1>
+            <p class="text-lg md:text-xl text-gray-100 max-w-3xl mx-auto">
+                خطة شاملة لتجويد نواتج التعلم ومساعدة الطلاب على تحقيق تقدم مستمر
+            </p>
+        </div>
+    </header>
+
+    <!-- حاوية البطاقات -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- زر إضافة بند جديد -->
+        <div class="mb-8 flex justify-end">
+            <button id="openAddPlanItemModalBtn" class="bg-brand-red hover:bg-brand-red/90 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-all duration-300 flex items-center space-x-2 rtl:space-x-reverse">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+                <span>إضافة بند جديد للخطة</span>
+            </button>
+        </div>
+
+        <!-- شبكة البطاقات -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="planGrid">
+
+            <!-- بطاقة 1: تجويد نواتج التعلم والتغذية الراجعة -->
+            <div class="bg-white rounded-2xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] overflow-hidden plan-item-card"
+                 id="plan-item-1"
+                 data-title="تجويد نواتج التعلم والتغذية الراجعة"
+                 data-icon-svg='<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13.5M12 6.253c1.657 0 3-1.343 3-3s-1.343-3-3-3S9 1.91 9 3.253s1.343 3 3 3z" /><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>'
+                 data-indicators="استفادة 100% من الطلاب من التغذية الراجعة.
+استفادة 100% من الطلاب في التغذية الراجعة لعمليات القياس."
+                 data-procedures="تعهد الالتزام بالخطط العلاجية.
+متابعة تغذية المنصة بالملفات الإثرائية وبنوك الأسئلة.
+متابعة تنفيذ مشاريع القياس الداخلي."
+                 data-links="الخطط العلاجية ومتابعتها.,https://docs.google.com/spreadsheets/d/1fg0xn15Xoyo1FyBVLwMbWzYt6aIKRIJ7O_oKFcT7c8w/edit?gid=1511510166#gid=1511510166
+ورش نقاشية مع المعلمين.,https://drive.google.com/drive/folders/1LRcZdjW8Vmfe4oQ3EZyHuhaHJYQN9Vva?usp=drive_link
+جلسات فردية مع الطلاب الضعاف.,https://drive.google.com/file/d/1ZkHL6hLUXjY27Ury85wI80DkwgEFmfFQ/view?usp=drive_link
+متابعة تقييم المهارات الأسبوعي.,https://docs.google.com/spreadsheets/d/1fg0xn15Xoyo1FyBVLwMbWzYt6aIKRIJ7O_oKFcT7c8w/edit?usp=sharing">
+                <div class="p-5 bg-gray-50 rounded-t-2xl border-b border-gray-200 flex justify-between items-center">
+                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13.5M12 6.253c1.657 0 3-1.343 3-3s-1.343-3-3-3S9 1.91 9 3.253s1.343 3 3 3z" />
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <h2 class="text-xl font-bold text-brand-red">تجويد نواتج التعلم والتغذية الراجعة</h2>
+                    </div>
+                    <button class="edit-plan-item-btn p-2 rounded-full hover:bg-gray-200 text-brand-red transition-colors" aria-label="تحرير البند">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-brand-red mb-3">مؤشرات الأداء الرئيسية:</h3>
+                    <div class="space-y-3 mb-6">
+                        <!-- مؤشر أداء -->
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">استفادة 100% من الطلاب من التغذية الراجعة.</span>
+                        </div>
+                        <!-- مؤشر أداء -->
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">استفادة 100% من الطلاب في التغذية الراجعة لعمليات القياس.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4">
+                        <h3 class="text-lg font-semibold text-brand-red mb-3">الإجراءات التنفيذية:</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-600">
+                            <li>
+                                الخطط العلاجية ومتابعتها.
+                                <a href="https://docs.google.com/spreadsheets/d/1fg0xn15Xoyo1FyBVLwMbWzYt6aIKRIJ7O_oKFcT7c8w/edit?gid=1511510166#gid=1511510166" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                            <li>
+                                ورش نقاشية مع المعلمين.
+                                <a href="https://drive.google.com/drive/folders/1LRcZdjW8Vmfe4oQ3EZyHuhaHJYQN9Vva?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                            <li>
+                                جلسات فردية مع الطلاب الضعاف.
+                                <a href="https://drive.google.com/file/d/1ZkHL6hLUXjY27Ury85wI80DkwgEFmfFQ/view?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                            <li>تعهد الالتزام بالخطط العلاجية.</li>
+                            <li>
+                                متابعة تقييم المهارات الأسبوعي.
+                                <a href="https://docs.google.com/spreadsheets/d/1fg0xn15Xoyo1FyBVLwMbWzYt6aIKRIJ7O_oKFcT7c8w/edit?usp=sharing" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                            <li>متابعة تغذية المنصة بالملفات الإثرائية وبنوك الأسئلة.</li>
+                            <li>متابعة تنفيذ مشاريع القياس الداخلي.</li>
+                        </ul>
+                        <!-- زر ميزة Gemini -->
+                        <div class="mt-4">
+                            <button id="openRemedialModalBtn" class="w-full bg-brand-gold text-brand-red font-bold py-2 px-4 rounded-lg hover:bg-brand-gold/90 transition-all duration-300 flex items-center justify-center space-x-2 rtl:space-x-reverse">
+                                <span>✨</span>
+                                <span>اقتراح أنشطة علاجية</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 2: تحليل الأداء والقياس -->
+            <div class="bg-white rounded-2xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] overflow-hidden plan-item-card"
+                 id="plan-item-2"
+                 data-title="تحليل الأداء والقياس"
+                 data-icon-svg='<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" /><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" /></svg>'
+                 data-indicators="إصدار تحليل دوري واحد عن 100% من الطلاب فصلياً."
+                 data-procedures="تحليل نتائج الطلاب في القياس الداخلي.
+تحليل نتائج الطلاب في الاختبار الشهري."
+                 data-links="تحليل نتائج الطلاب في الاختبارات المحاكية للقدرات.,https://docs.google.com/spreadsheets/d/1whPNALle1QT0wyPmcHvgAvdqwug4wOwnQI2L1S9wwGs/edit?usp=drive_link">
+                <div class="p-5 bg-gray-50 rounded-t-2xl border-b border-gray-200 flex justify-between items-center">
+                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                        </svg>
+                        <h2 class="text-xl font-bold text-brand-red">تحليل الأداء والقياس</h2>
+                    </div>
+                    <button class="edit-plan-item-btn p-2 rounded-full hover:bg-gray-200 text-brand-red transition-colors" aria-label="تحرير البند">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-brand-red mb-3">مؤشرات الأداء الرئيسية:</h3>
+                    <div class="space-y-3 mb-6">
+                        <!-- مؤشر أداء -->
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">إصدار تحليل دوري واحد عن 100% من الطلاب فصلياً.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4">
+                        <h3 class="text-lg font-semibold text-brand-red mb-3">الإجراءات التنفيذية:</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-600">
+                            <li>
+                                تحليل نتائج الطلاب في الاختبارات المحاكية للقدرات.
+                                <a href="https://docs.google.com/spreadsheets/d/1whPNALle1QT0wyPmcHvgAvdqwug4wOwnQI2L1S9wwGs/edit?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                            <li>تحليل نتائج الطلاب في القياس الداخلي.</li>
+                            <li>تحليل نتائج الطلاب في الاختبار الشهري.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 3: دعم القدرات -->
+            <div class="bg-white rounded-2xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] overflow-hidden plan-item-card"
+                 id="plan-item-3"
+                 data-title="دعم القدرات (Qudurat)"
+                 data-icon-svg='<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>'
+                 data-indicators="متابعة تحسن مستوى الطلاب في القدرات."
+                 data-procedures="ترتيب مواعيد وقاعات التدريب المناسبة.
+إشعار أولياء الأمور دورياً بموعد الدورة.
+إشعار أولياء الأمور بنتائج الاختبارات المحاكية.
+جلسات إرشادية للطلاب الضعاف بالاختبار المحاكي.
+جلسات تحفيز للطلاب المميزين بالاختبار المحاكي."
+                 data-links="تفعيل الطلاب وحضورهم ومشاركتهم في الدورات.,https://drive.google.com/drive/folders/1fsLdljgM9eqepTk4hHEXAb4pMbNsPamG?usp=drive_link">
+                <div class="p-5 bg-gray-50 rounded-t-2xl border-b border-gray-200 flex justify-between items-center">
+                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        </svg>
+                        <h2 class="text-xl font-bold text-brand-red">دعم القدرات (Qudurat)</h2>
+                    </div>
+                    <button class="edit-plan-item-btn p-2 rounded-full hover:bg-gray-200 text-brand-red transition-colors" aria-label="تحرير البند">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-brand-red mb-3">مؤشرات الأداء الرئيسية:</h3>
+                    <div class="space-y-3 mb-6">
+                        <!-- مؤشر أداء -->
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">متابعة تحسن مستوى الطلاب في القدرات.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4">
+                        <h3 class="text-lg font-semibold text-brand-red mb-3">الإجراءات التنفيذية:</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-600">
+                            <li>ترتيب مواعيد وقاعات التدريب المناسبة.</li>
+                            <li>
+                                تفعيل الطلاب وحضورهم ومشاركتهم في الدورات.
+                                <a href="https://drive.google.com/drive/folders/1fsLdljgM9eqepTk4hHEXAb4pMbNsPamG?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                            <li>إشعار أولياء الأمور دورياً بموعد الدورة.</li>
+                            <li>إشعار أولياء الأمور بنتائج الاختبارات المحاكية.</li>
+                            <li>جلسات إرشادية للطلاب الضعاف بالاختبار المحاكي.</li>
+                            <li>جلسات تحفيز للطلاب المميزين بالاختبار المحاكي.</li>
+                        </ul>
+                        <!-- زر ميزة Gemini -->
+                        <div class="mt-4">
+                            <button id="openQuduratModalBtn" class="w-full bg-brand-gold text-brand-red font-bold py-2 px-4 rounded-lg hover:bg-brand-gold/90 transition-all duration-300 flex items-center justify-center space-x-2 rtl:space-x-reverse">
+                                <span>✨</span>
+                                <span>إنشاء أسئلة تدريبية (قدرات)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 4: الدعم الأكاديمي والسلوكي والانضباط -->
+            <div class="bg-white rounded-2xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] overflow-hidden plan-item-card"
+                 id="plan-item-4"
+                 data-title="الدعم الأكاديمي والسلوكي والانضباط"
+                 data-icon-svg='<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.653-.084-1.284-.24-1.88M7 12c0 2.21 1.79 4 4 4s4-1.79 4-4-1.79-4-4-4-4 1.79-4 4zm0 0c0-2.21 1.79-4 4-4s4 1.79 4 4m-8 0h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8s-9-3.582-9-8 4.03-8 9-8 9 3.582 9 8z" /></svg>'
+                 data-indicators="معدل نمو مستوى المخرجات 5% سنوياً.
+معدل التأخر الدراسي لا يزيد عن 2%.
+نسبة معالجة المشكلات والشكاوى 100%."
+                 data-procedures="تقديم الدعم الأكاديمي والسلوكي.
+متابعة المشكلات السلوكية وحلها."
+                 data-links="حضور حصة واحدة أسبوعية لكل فصل.,https://drive.google.com/drive/folders/1_L6mI9lduX1914MYTflSAYgVy5neNg50?usp=drive_link
+تشجيع الطلاب على الانضباط وتكريم الفصل المميز.,https://drive.google.com/drive/folders/1_y6kllXiPzRYjmJ5G5cVaGgj18OwrkpV?usp=drive_link
+رصد الغياب بشكل يومي.,https://docs.google.com/spreadsheets/d/1yjTUNPx0fG-EYzl9WEtLLk4p7oHpa-t0/edit?usp=drive_link&ouid=109879869051575220002&rtpof=true&sd=true">
+                <div class="p-5 bg-gray-50 rounded-t-2xl border-b border-gray-200 flex justify-between items-center">
+                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.653-.084-1.284-.24-1.88M7 12c0 2.21 1.79 4 4 4s4-1.79 4-4-1.79-4-4-4-4 1.79-4 4zm0 0c0-2.21 1.79-4 4-4s4 1.79 4 4m-8 0h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8s-9-3.582-9-8 4.03-8 9-8 9 3.582 9 8z" />
+                        </svg>
+                        <h2 class="text-xl font-bold text-brand-red">الدعم الأكاديمي والسلوكي والانضباط</h2>
+                    </div>
+                    <button class="edit-plan-item-btn p-2 rounded-full hover:bg-gray-200 text-brand-red transition-colors" aria-label="تحرير البند">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-brand-red mb-3">مؤشرات الأداء الرئيسية:</h3>
+                    <div class="space-y-3 mb-6">
+                        <!-- مؤشر أداء -->
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">معدل نمو مستوى المخرجات 5% سنوياً.</span>
+                        </div>
+                        <!-- مؤشر أداء -->
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">معدل التأخر الدراسي لا يزيد عن 2%.</span>
+                        </div>
+                        <!-- مؤشر أداء -->
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">نسبة معالجة المشكلات والشكاوى 100%.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4">
+                        <h3 class="text-lg font-semibold text-brand-red mb-3">الإجراءات التنفيذية:</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-600">
+                            <li>تقديم الدعم الأكاديمي والسلوكي.</li>
+                            <li>
+                                حضور حصة واحدة أسبوعية لكل فصل.
+                                <a href="https://drive.google.com/drive/folders/1_L6mI9lduX1914MYTflSAYgVy5neNg50?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                            <li>
+                                تشجيع الطلاب على الانضباط وتكريم الفصل المميز.
+                                <a href="https://drive.google.com/drive/folders/1_y6kllXiPzRYjmJ5G5cVaGgj18OwrkpV?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                            <li>
+                                رصد الغياب بشكل يومي.
+                                <a href="https://docs.google.com/spreadsheets/d/1yjTUNPx0fG-EYzl9WEtLLk4p7oHpa-t0/edit?usp=drive_link&ouid=109879869051575220002&rtpof=true&sd=true" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                            <li>متابعة المشكلات السلوكية وحلها.</li>
+                        </ul>
+                        <!-- زر ميزة Gemini -->
+                        <div class="mt-4">
+                            <button id="openMotivationModalBtn" class="w-full bg-brand-gold text-brand-red font-bold py-2 px-4 rounded-lg hover:bg-brand-gold/90 transition-all duration-300 flex items-center justify-center space-x-2 rtl:space-x-reverse">
+                                <span>✨</span>
+                                <span>اقتراح أفكار تحفيزية للفصل</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 5: تنمية المهارات والعمل التطوعي -->
+            <div class="bg-white rounded-2xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] overflow-hidden plan-item-card"
+                 id="plan-item-5"
+                 data-title="تنمية المهارات والعمل التطوعي"
+                 data-icon-svg='<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>'
+                 data-indicators="إقامة 3 برامج لرفع المهارات الحياتية."
+                 data-procedures="تقديم الدعم وتنمية المهارات.
+متابعة الطلاب للمشاركة بفاعلية في منصة العمل التطوعي وارشادهم للفرص."
+                 data-links="المشاركة في أنشطة تطوعية والتنسيق لها.,https://drive.google.com/drive/folders/17to51EloRrReIrjVvbd4AdrMV2r9InZJ?usp=drive_link
+مسابقة شاعر الوطن.,https://drive.google.com/drive/folders/1_M25cGK5zFK1nHkYXqx5OrsZhw2_pTHA?usp=drive_link
+دورة التفوق الدراسي.(رابط 1),https://drive.google.com/drive/folders/1-cVna-QcTsHAKMcZB3qyn4bUKVkJYOAr?usp=drive_link
+دورة التفوق الدراسي.(رابط 2),https://drive.google.com/drive/folders/1DUqQp4Hy4re4sZ2cSMcprA3ekwqrE0Cz?usp=drive_link">
+                <div class="p-5 bg-gray-50 rounded-t-2xl border-b border-gray-200 flex justify-between items-center">
+                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                        <h2 class="text-xl font-bold text-brand-red">تنمية المهارات والعمل التطوعي</h2>
+                    </div>
+                    <button class="edit-plan-item-btn p-2 rounded-full hover:bg-gray-200 text-brand-red transition-colors" aria-label="تحرير البند">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-brand-red mb-3">مؤشرات الأداء الرئيسية:</h3>
+                    <div class="space-y-3 mb-6">
+                        <!-- مؤشر أداء -->
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">إقامة 3 برامج لرفع المهارات الحياتية.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4">
+                        <h3 class="text-lg font-semibold text-brand-red mb-3">الإجراءات التنفيذية:</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-600">
+                            <li>تقديم الدعم وتنمية المهارات.</li>
+                            <li>متابعة الطلاب للمشاركة بفاعلية في منصة العمل التطوعي وارشادهم للفرص.</li>
+                            <li>
+                                المشاركة في أنشطة تطوعية والتنسيق لها.
+                                <a href="https://drive.google.com/drive/folders/17to51EloRrReIrjVvbd4AdrMV2r9InZJ?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                            <li>
+                                مسابقة شاعر الوطن.
+                                <a href="https://drive.google.com/drive/folders/1_M25cGK5zFK1nHkYXqx5OrsZhw2_pTHA?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                            <li>
+                                دورة التفوق الدراسي.
+                                <a href="https://drive.google.com/drive/folders/1-cVna-QcTsHAKMcZB3qyn4bUKVkJYOAr?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط 1)
+                                </a>
+                                <a href="https://drive.google.com/drive/folders/1DUqQp4Hy4re4sZ2cSMcprA3ekwqrE0Cz?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط 2)
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 6: ملف الإنجاز الإلكتروني -->
+            <div class="bg-white rounded-2xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] overflow-hidden plan-item-card"
+                 id="plan-item-6"
+                 data-title="ملف الإنجاز الإلكتروني (منصة أتعلم)"
+                 data-icon-svg='<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>'
+                 data-indicators="تفعيل ملف إنجاز إلكتروني 100%."
+                 data-procedures="تدريب الطلاب على استخدام المنصة لتوثيق أعمالهم.
+تحديد معايير واضحة لمحتوى الملف.
+المتابعة الدورية للملفات وتقديم الدعم الفني.
+مراجعة الملفات وتقديم تغذية راجعة."
+                 data-links="">
+                <div class="p-5 bg-gray-50 rounded-t-2xl border-b border-gray-200 flex justify-between items-center">
+                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                        </svg>
+                        <h2 class="text-xl font-bold text-brand-red">ملف الإنجاز الإلكتروني (منصة أتعلم)</h2>
+                    </div>
+                    <button class="edit-plan-item-btn p-2 rounded-full hover:bg-gray-200 text-brand-red transition-colors" aria-label="تحرير البند">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-brand-red mb-3">مؤشرات الأداء الرئيسية:</h3>
+                    <div class="space-y-3 mb-6">
+                        <!-- مؤشر أداء -->
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">تفعيل ملف إنجاز إلكتروني 100%.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4">
+                        <h3 class="text-lg font-semibold text-brand-red mb-3">الإجراءات التنفيذية:</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-600">
+                            <li>تدريب الطلاب على استخدام المنصة لتوثيق أعمالهم.</li>
+                            <li>تحديد معايير واضحة لمحتوى الملف.</li>
+                            <li>المتابعة الدورية للملفات وتقديم الدعم الفني.</li>
+                            <li>مراجعة الملفات وتقديم تغذية راجعة.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 7: التواصل مع أولياء الأمور -->
+            <div class="bg-white rounded-2xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] overflow-hidden plan-item-card"
+                 id="plan-item-7"
+                 data-title="التواصل مع أولياء الأمور"
+                 data-icon-svg='<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" /></svg>'
+                 data-indicators="نسبة رفع التقارير الدورية 100%.
+نسبة رضا أولياء الأمور لا تقل عن 90%."
+                 data-procedures="إرسال رسائل دورية (مواعيد الدورات، لغة انجليزية، ...).
+إشعار أولياء الأمور ومتابعة انضباط الطلاب (حضور وغياب).
+تلبية طلبات أولياء الأمور عبر الاتصال والإرسال الموحد.
+إرسال رسائل نصية بدرجات الطلاب في الاختبارات المحاكية."
+                 data-links="رفع التقارير الدورية.,https://drive.google.com/drive/folders/1moa3tUCxfQAYJtKUJsRF4UsrJ_PKuUu3?usp=drive_link
+إشعار أولياء الأمور بالواجبات الأسبوعية.,https://drive.google.com/drive/folders/1-JlPg2o3nQ3cyQj3HtRrbB-fBABCJYEz?usp=drive_link">
+                <div class="p-5 bg-gray-50 rounded-t-2xl border-b border-gray-200 flex justify-between items-center">
+                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                        </svg>
+                        <h2 class="text-xl font-bold text-brand-red">التواصل مع أولياء الأمور</h2>
+                    </div>
+                    <button class="edit-plan-item-btn p-2 rounded-full hover:bg-gray-200 text-brand-red transition-colors" aria-label="تحرير البند">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-brand-red mb-3">مؤشرات الأداء الرئيسية:</h3>
+                    <div class="space-y-3 mb-6">
+                        <!-- مؤشر أداء -->
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">نسبة رفع التقارير الدورية 100%.</span>
+                        </div>
+                        <!-- مؤشر أداء -->
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">نسبة رضا أولياء الأمور لا تقل عن 90%.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4">
+                        <h3 class="text-lg font-semibold text-brand-red mb-3">الإجراءات التنفيذية:</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-600">
+                             <li>
+                                رفع التقارير الدورية.
+                                <a href="https://drive.google.com/drive/folders/1moa3tUCxfQAYJtKUJsRF4UsrJ_PKuUu3?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                            <li>إرسال رسائل دورية (مواعيد الدورات، لغة انجليزية، ...).</li>
+                            <li>إشعار أولياء الأمور ومتابعة انضباط الطلاب (حضور وغياب).</li>
+                            <li>تلبية طلبات أولياء الأمور عبر الاتصال والإرسال الموحد.</li>
+                            <li>
+                                إشعار أولياء الأمور بالواجبات الأسبوعية.
+                                <a href="https://drive.google.com/drive/folders/1-JlPg2o3nQ3cyQj3HtRrbB-fBABCJYEz?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                            <li>إرسال رسائل نصية بدرجات الطلاب في الاختبارات المحاكية.</li>
+                        </ul>
+                         <!-- زر ميزة Gemini -->
+                         <div class="mt-4">
+                            <button id="openParentModalBtn" class="w-full bg-brand-gold text-brand-red font-bold py-2 px-4 rounded-lg hover:bg-brand-gold/90 transition-all duration-300 flex items-center justify-center space-x-2 rtl:space-x-reverse">
+                                <span>✨</span>
+                                <span>صياغة رسالة لولي الأمر</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 8: التطوير المهني للمعلم -->
+            <div class="bg-white rounded-2xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] overflow-hidden plan-item-card"
+                 id="plan-item-8"
+                 data-title="التطوير المهني للمعلم"
+                 data-icon-svg='<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 4v12l-4-2-4 2V4M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>'
+                 data-indicators="تفعيل ملف إنجاز إلكتروني للطلاب 100%.
+متوسط تقييم أداء المعلم المتابع 90%."
+                 data-procedures="حضور دورة تدريبية.
+دورة الإرشاد المهني.
+دورات التأهيل الخاصة بالموارد البشرية."
+                 data-links="تنفيذ فكرة تطويرية فصلية.,https://drive.google.com/drive/folders/1chY64nWeMFSxzUh0BxPEERg_lKQIqPag?usp=drive_link">
+                <div class="p-5 bg-gray-50 rounded-t-2xl border-b border-gray-200 flex justify-between items-center">
+                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 4v12l-4-2-4 2V4M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <h2 class="text-xl font-bold text-brand-red">التطوير المهني للمعلم</h2>
+                    </div>
+                    <button class="edit-plan-item-btn p-2 rounded-full hover:bg-gray-200 text-brand-red transition-colors" aria-label="تحرير البند">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-brand-red mb-3">مؤشرات الأداء الرئيسية:</h3>
+                    <div class="space-y-3 mb-6">
+                        <!-- مؤشر أداء -->
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">تفعيل ملف إنجاز إلكتروني للطلاب 100%.</span>
+                        </div>
+                        <!-- مؤشر أداء -->
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">متوسط تقييم أداء المعلم المتابع 90%.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4">
+                        <h3 class="text-lg font-semibold text-brand-red mb-3">الإجراءات التنفيذية:</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-600">
+                            <li>حضور دورة تدريبية.</li>
+                            <li>دورة الإرشاد المهني.</li>
+                            <li>دورات التأهيل الخاصة بالموارد البشرية.</li>
+                            <li>
+                                تنفيذ فكرة تطويرية فصلية.
+                                <a href="https://drive.google.com/drive/folders/1chY64nWeMFSxzUh0BxPEERg_lKQIqPag?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                        </ul>
+                         <!-- زر ميزة Gemini -->
+                         <div class="mt-4">
+                            <button id="openDevModalBtn" class="w-full bg-brand-gold text-brand-red font-bold py-2 px-4 rounded-lg hover:bg-brand-gold/90 transition-all duration-300 flex items-center justify-center space-x-2 rtl:space-x-reverse">
+                                <span>✨</span>
+                                <span>اقتراح أفكار تطويرية للمعلم</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 9: التواصل مع الإدارة -->
+            <div class="bg-white rounded-2xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] overflow-hidden plan-item-card"
+                 id="plan-item-9"
+                 data-title="التواصل مع الإدارة"
+                 data-icon-svg='<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5h1v5h-1z" /></svg>'
+                 data-indicators=""
+                 data-procedures="الاجتماعات الدورية."
+                 data-links="التقارير الدورية.,https://drive.google.com/drive/folders/1QPaOosU5HlNr5pkzZ_KDmNv_aWV_QOsm?usp=drive_link">
+                <div class="p-5 bg-gray-50 rounded-t-2xl border-b border-gray-200 flex justify-between items-center">
+                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5h1v5h-1z" />
+                        </svg>
+                        <h2 class="text-xl font-bold text-brand-red">التواصل مع الإدارة</h2>
+                    </div>
+                    <button class="edit-plan-item-btn p-2 rounded-full hover:bg-gray-200 text-brand-red transition-colors" aria-label="تحرير البند">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <!-- لا توجد مؤشرات أداء هنا -->
+                    <div class="border-t pt-4">
+                        <h3 class="text-lg font-semibold text-brand-red mb-3">الإجراءات التنفيذية:</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-600">
+                            <li>
+                                التقارير الدورية.
+                                    <a href="https://drive.google.com/drive/folders/1QPaOosU5HlNr5pkzZ_KDmNv_aWV_QOsm?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                        (رابط)
+                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    </a>
+                            </li>
+                            <li>الاجتماعات الدورية.</li>
+                        </ul>
+                         <!-- زر ميزة Gemini -->
+                         <div class="mt-4">
+                            <button id="openReportModalBtn" class="w-full bg-brand-gold text-brand-red font-bold py-2 px-4 rounded-lg hover:bg-brand-gold/90 transition-all duration-300 flex items-center justify-center space-x-2 rtl:space-x-reverse">
+                                <span>✨</span>
+                                <span>صياغة ملخص تقرير للإدارة</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 10: الارشاد المهني (جديدة) -->
+            <div class="bg-white rounded-2xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] overflow-hidden plan-item-card"
+                 id="plan-item-10"
+                 data-title="الارشاد المهني"
+                 data-icon-svg='<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>'
+                 data-indicators="متابعة وتشجيع الطلاب للالتحاق بدورات مسك الخاصة بالارشاد المهني
+إشعار أولياء الأمور بالخدمة المقدمة من المدرسة
+الترتيب لفعاليات خاصة مثل المعارض - زيارات ورش ذات علاقة
+إجراء المقياس المهني لجميع الطلاب
+توفير أدوات رقمية سهلة التعامل لاجراء المقياس وتوفير التوعية بالارشاد المهني"
+                 data-procedures=""
+                 data-links="شواهد الإرشاد المهني,https://drive.google.com/drive/folders/1JNsKMCp7BNbbSL_MNOyecDyu58V3YCAF?usp=drive_link">
+                
+                <div class="p-5 bg-gray-50 rounded-t-2xl border-b border-gray-200 flex justify-between items-center">
+                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <h2 class="text-xl font-bold text-brand-red">الارشاد المهني</h2>
+                    </div>
+                    <button class="edit-plan-item-btn p-2 rounded-full hover:bg-gray-200 text-brand-red transition-colors" aria-label="تحرير البند">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-brand-red mb-3">مؤشرات الأداء الرئيسية:</h3>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">متابعة وتشجيع الطلاب للالتحاق بدورات مسك الخاصة بالارشاد المهني</span>
+                        </div>
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">إشعار أولياء الأمور بالخدمة المقدمة من المدرسة</span>
+                        </div>
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">الترتيب لفعاليات خاصة مثل المعارض - زيارات ورش ذات علاقة</span>
+                        </div>
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">إجراء المقياس المهني لجميع الطلاب</span>
+                        </div>
+                        <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                            <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="font-semibold text-gray-700">توفير أدوات رقمية سهلة التعامل لاجراء المقياس وتوفير التوعية بالارشاد المهني</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4">
+                        <h3 class="text-lg font-semibold text-brand-red mb-3">الإجراءات التنفيذية:</h3>
+                        <ul class="list-disc list-inside space-y-3">
+                            <!-- لا توجد إجراءات منفصلة، الروابط فقط -->
+                            <li>
+                                شواهد الإرشاد المهني
+                                <a href="https://drive.google.com/drive/folders/1JNsKMCp7BNbbSL_MNOyecDyu58V3YCAF?usp=drive_link" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                                    (رابط)
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- نهاية شبكة البطاقات -->
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="text-center p-8 mt-10 text-gray-500 text-sm border-t border-gray-200 bg-white">
+        <p class="mb-2">&copy; 2025 - تصميم خطة العمل التفاعلية.</p>
+        <p>جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <a href="#top" id="scrollTopBtn" class="bg-brand-red hover:bg-brand-red/90 text-white font-bold p-3 rounded-full shadow-lg transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+    </a>
+
+    <!-- ****** مودال اقتراح أنشطة علاجية (Gemini) ****** -->
+    <div id="remedialModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 transition-opacity duration-300 hidden opacity-0">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg transition-transform duration-300 scale-95">
+            <!-- رأس المودال -->
+            <div class="flex justify-between items-center p-5 border-b border-gray-200">
+                <h3 class="text-xl font-bold text-brand-red">✨ اقتراح أنشطة علاجية</h3>
+                <button id="closeRemedialModalBtn" class="text-gray-400 hover:text-gray-600 text-3xl">&times;</button>
+            </div>
+            <!-- جسم المودال -->
+            <div class="p-6 space-y-4">
+                <label for="skillInput" class="block font-semibold text-gray-700">صف المشكلة أو المهارة التي تحتاج إلى خطة علاجية:</label>
+                <textarea id="skillInput" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-red focus:border-brand-red" placeholder="مثال: ضعف الطلاب في التمييز بين اللام الشمسية والقمرية..."></textarea>
+                <button id="generateRemedialBtn" class="w-full bg-brand-red text-white font-bold py-3 px-5 rounded-lg hover:bg-brand-red/90 transition-all duration-300 flex items-center justify-center">
+                    <span class="generate-text">اقتراح</span>
+                    <div class="loader animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white hidden"></div>
+                </button>
+                <!-- منطقة النتائج -->
+                <div id="remedialResult" class="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200 max-h-60 overflow-y-auto hidden" style="white-space: pre-wrap;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ****** مودال صياغة رسالة لولي الأمر (Gemini) ****** -->
+    <div id="parentModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 transition-opacity duration-300 hidden opacity-0">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg transition-transform duration-300 scale-95">
+            <!-- رأس المودال -->
+            <div class="flex justify-between items-center p-5 border-b border-gray-200">
+                <h3 class="text-xl font-bold text-brand-red">✨ صياغة رسالة لولي الأمر</h3>
+                <button id="closeParentModalBtn" class="text-gray-400 hover:text-gray-600 text-3xl">&times;</button>
+            </div>
+            <!-- جسم المودال -->
+            <div class="p-6 space-y-4">
+                <label for="pointsInput" class="block font-semibold text-gray-700">أدخل النقاط الأساسية للرسالة:</label>
+                <textarea id="pointsInput" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-red focus:border-brand-red" placeholder="مثال: غياب الطالب اليوم، انخفاض مستواه في مادة الرياضيات، نود مناقشة الأمر معكم..."></textarea>
+                <button id="generateParentMsgBtn" class="w-full bg-brand-red text-white font-bold py-3 px-5 rounded-lg hover:bg-brand-red/90 transition-all duration-300 flex items-center justify-center">
+                    <span class="generate-text">صياغة الرسالة</span>
+                    <div class="loader animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white hidden"></div>
+                </button>
+                <!-- منطقة النتائج -->
+                <div id="parentResult" class="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200 max-h-60 overflow-y-auto hidden" style="white-space: pre-wrap;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ****** مودال اقتراح أفكار تطويرية (Gemini) ****** -->
+    <div id="devModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 transition-opacity duration-300 hidden opacity-0">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg transition-transform duration-300 scale-95">
+            <!-- رأس المودال -->
+            <div class="flex justify-between items-center p-5 border-b border-gray-200">
+                <h3 class="text-xl font-bold text-brand-red">✨ اقتراح أفكار تطويرية للمعلم</h3>
+                <button id="closeDevModalBtn" class="text-gray-400 hover:text-gray-600 text-3xl">&times;</button>
+            </div>
+            <!-- جسم المودال -->
+            <div class="p-6 space-y-4">
+                <p class="text-gray-700">اضغط على الزر أدناه للحصول على 5 أفكار تطويرية مهنية للمعلم المتابع.</p>
+                <button id="generateDevIdeasBtn" class="w-full bg-brand-red text-white font-bold py-3 px-5 rounded-lg hover:bg-brand-red/90 transition-all duration-300 flex items-center justify-center">
+                    <span class="generate-text">اقتراح أفكار</span>
+                    <div class="loader animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white hidden"></div>
+                </button>
+                <!-- منطقة النتائج -->
+                <div id="devResult" class="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200 max-h-60 overflow-y-auto hidden" style="white-space: pre-wrap;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ****** مودال إنشاء أسئلة تدريبية (Gemini) ****** -->
+    <div id="quduratModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 transition-opacity duration-300 hidden opacity-0">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg transition-transform duration-300 scale-95">
+            <!-- رأس المودال -->
+            <div class="flex justify-between items-center p-5 border-b border-gray-200">
+                <h3 class="text-xl font-bold text-brand-red">✨ إنشاء أسئلة تدريبية (قدرات)</h3>
+                <button id="closeQuduratModalBtn" class="text-gray-400 hover:text-gray-600 text-3xl">&times;</button>
+            </div>
+            <!-- جسم المودال -->
+            <div class="p-6 space-y-4">
+                <label for="quduratInput" class="block font-semibold text-gray-700">صف نوع وعدد الأسئلة المطلوبة:</label>
+                <textarea id="quduratInput" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-red focus:border-brand-red" placeholder="مثال: 5 أسئلة تناظر لفظي، 3 مسائل كمية عن النسب المئوية..."></textarea>
+                <button id="generateQuduratBtn" class="w-full bg-brand-red text-white font-bold py-3 px-5 rounded-lg hover:bg-brand-red/90 transition-all duration-300 flex items-center justify-center">
+                    <span class="generate-text">إنشاء الأسئلة</span>
+                    <div class="loader animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white hidden"></div>
+                </button>
+                <!-- منطقة النتائج -->
+                <div id="quduratResult" class="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200 max-h-60 overflow-y-auto hidden" style="white-space: pre-wrap;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ****** مودال اقتراح أفكار تحفيزية (Gemini) ****** -->
+    <div id="motivationModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 transition-opacity duration-300 hidden opacity-0">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg transition-transform duration-300 scale-95">
+            <!-- رأس المودال -->
+            <div class="flex justify-between items-center p-5 border-b border-gray-200">
+                <h3 class="text-xl font-bold text-brand-red">✨ اقتراح أفكار تحفيزية للفصل</h3>
+                <button id="closeMotivationModalBtn" class="text-gray-400 hover:text-gray-600 text-3xl">&times;</button>
+            </div>
+            <!-- جسم المودال -->
+            <div class="p-6 space-y-4">
+                <p class="text-gray-700">اضغط على الزر أدناه للحصول على 5 أفكار إبداعية وقليلة التكلفة لتحفيز الفصل المتميز.</p>
+                <button id="generateMotivationBtn" class="w-full bg-brand-red text-white font-bold py-3 px-5 rounded-lg hover:bg-brand-red/90 transition-all duration-300 flex items-center justify-center">
+                    <span class="generate-text">اقتراح أفكار</span>
+                    <div class="loader animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white hidden"></div>
+                </button>
+                <!-- منطقة النتائج -->
+                <div id="motivationResult" class="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200 max-h-60 overflow-y-auto hidden" style="white-space: pre-wrap;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ****** مودال صياغة تقرير للإدارة (Gemini) ****** -->
+    <div id="reportModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 transition-opacity duration-300 hidden opacity-0">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg transition-transform duration-300 scale-95">
+            <!-- رأس المودال -->
+            <div class="flex justify-between items-center p-5 border-b border-gray-200">
+                <h3 class="text-xl font-bold text-brand-red">✨ صياغة ملخص تقرير للإدارة</h3>
+                <button id="closeReportModalBtn" class="text-gray-400 hover:text-gray-600 text-3xl">&times;</button>
+            </div>
+            <!-- جسم المودال -->
+            <div class="p-6 space-y-4">
+                <label for="reportInput" class="block font-semibold text-gray-700">أدخل النقاط الرئيسية للتقرير:</label>
+                <textarea id="reportInput" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-red focus:border-brand-red" placeholder="مثال: تم إنجاز الاختبار الشهري، نسبة الحضور 98%، مشكلة سلوكية في فصل..."></textarea>
+                <button id="generateReportBtn" class="w-full bg-brand-red text-white font-bold py-3 px-5 rounded-lg hover:bg-brand-red/90 transition-all duration-300 flex items-center justify-center">
+                    <span class="generate-text">صياغة التقرير</span>
+                    <div class="loader animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white hidden"></div>
+                </button>
+                <!-- منطقة النتائج -->
+                <div id="reportResult" class="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200 max-h-60 overflow-y-auto hidden" style="white-space: pre-wrap;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ****** مودال إضافة بند جديد للخطة ****** -->
+    <div id="addPlanItemModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 transition-opacity duration-300 hidden opacity-0">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg transition-transform duration-300 scale-95">
+            <!-- رأس المودال -->
+            <div class="flex justify-between items-center p-5 border-b border-gray-200">
+                <h3 class="text-xl font-bold text-brand-red">➕ إضافة بند جديد للخطة</h3>
+                <button id="closeAddPlanItemModalBtn" class="text-gray-400 hover:text-gray-600 text-3xl">&times;</button>
+            </div>
+            <!-- جسم المودال -->
+            <form id="addPlanItemForm" class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+                <div>
+                    <label for="itemTitle" class="block font-semibold text-gray-700 mb-1">عنوان البند:</label>
+                    <input type="text" id="itemTitle" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-red focus:border-brand-red" placeholder="مثال: تعزيز المهارات الرقمية" required>
+                </div>
+                <div>
+                    <label for="itemIndicators" class="block font-semibold text-gray-700 mb-1">مؤشرات الأداء:</label>
+                    <textarea id="itemIndicators" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-red focus:border-brand-red" placeholder="اكتب كل مؤشر في سطر جديد..."></textarea>
+                </div>
+                <div>
+                    <label for="itemProcedures" class="block font-semibold text-gray-700 mb-1">الإجراءات التنفيذية:</label>
+                    <textarea id="itemProcedures" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-red focus:border-brand-red" placeholder="اكتب كل إجراء في سطر جديد..."></textarea>
+                </div>
+                <div>
+                    <label for="itemLinks" class="block font-semibold text-gray-700 mb-1">روابط الشواهد:</label>
+                    <textarea id="itemLinks" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-red focus:border-brand-red" placeholder="التنسيق: اسم الرابط,الرابط (في سطر جديد لكل رابط)&#10;مثال: ملف الإنجازات,https://...&#10;خطة الدعم,https://..."></textarea>
+                </div>
+                <button id="savePlanItemBtn" type="submit" class="w-full bg-brand-red text-white font-bold py-3 px-5 rounded-lg hover:bg-brand-red/90 transition-all duration-300 flex items-center justify-center">
+                    <span>حفظ وإضافة البند</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ****** مودال تحرير بند الخطة ****** -->
+    <div id="editPlanItemModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 transition-opacity duration-300 hidden opacity-0">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg transition-transform duration-300 scale-95">
+            <!-- رأس المودال -->
+            <div class="flex justify-between items-center p-5 border-b border-gray-200">
+                <h3 class="text-xl font-bold text-brand-red">✏️ تحرير البند</h3>
+                <button id="closeEditPlanItemModalBtn" class="text-gray-400 hover:text-gray-600 text-3xl">&times;</button>
+            </div>
+            <!-- جسم المودال -->
+            <form id="editPlanItemForm" class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+                <input type="hidden" id="editCardId">
+                <div>
+                    <label for="editItemTitle" class="block font-semibold text-gray-700 mb-1">عنوان البند:</label>
+                    <input type="text" id="editItemTitle" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-red focus:border-brand-red" required>
+                </div>
+                <div>
+                    <label for="editItemIndicators" class="block font-semibold text-gray-700 mb-1">مؤشرات الأداء:</label>
+                    <textarea id="editItemIndicators" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-red focus:border-brand-red" placeholder="اكتب كل مؤشر في سطر جديد..."></textarea>
+                </div>
+                <div>
+                    <label for="editItemProcedures" class="block font-semibold text-gray-700 mb-1">الإجراءات التنفيذية:</label>
+                    <textarea id="editItemProcedures" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-red focus:border-brand-red" placeholder="اكتب كل إجراء في سطر جديد..."></textarea>
+                </div>
+                <div>
+                    <label for="editItemLinks" class="block font-semibold text-gray-700 mb-1">روابط الشواهد:</label>
+                    <textarea id="editItemLinks" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-red focus:border-brand-red" placeholder="التنسيق: اسم الرابط,الرابط (في سطر جديد لكل رابط)&#10;مثال: ملف الإنجازات,https://...&#10;خطة الدعم,https://..."></textarea>
+                </div>
+                <button id="saveEditPlanItemBtn" type="submit" class="w-full bg-brand-red text-white font-bold py-3 px-5 rounded-lg hover:bg-brand-red/90 transition-all duration-300 flex items-center justify-center">
+                    <span>حفظ التعديلات</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <script type="module">
+        // إظهار وإخفاء زر العودة للأعلى
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                scrollTopBtn.style.display = "block";
+                scrollTopBtn.style.opacity = "1";
+            } else {
+                scrollTopBtn.style.opacity = "0";
+                setTimeout(() => {
+                    scrollTopBtn.style.display = "none";
+                }, 300); // تطابق مدة الانتقال
+            }
+        };
+
+        // --- ميزات Gemini API ---
+
+        const apiKey = ""; // اترك هذا فارغًا كما هو مطلوب
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+        // دالة مناداة Gemini API مع نظام إعادة المحاولة (Exponential Backoff)
+        async function callGemini(userQuery, systemPrompt, maxRetries = 3) {
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            let delay = 1000; // 1 second
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const candidate = result.candidates?.[0];
+
+                    if (candidate && candidate.content?.parts?.[0]?.text) {
+                        return candidate.content.parts[0].text;
+                    } else {
+                        throw new Error("لم يتم العثور على محتوى صالح في الاستجابة.");
+                    }
+
+                } catch (error) {
+                    console.error(`Attempt ${i + 1} failed:`, error);
+                    if (i < maxRetries - 1) {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2; // Exponential backoff
+                    } else {
+                        return "حدث خطأ أثناء الاتصال بـ Gemini. يرجى المحاولة مرة أخرى لاحقًا.";
+                    }
+                }
+            }
+        }
+
+        // --- التحكم في المودال (Modal) ---
+        function setupModal(modalId, openBtnId, closeBtnId) {
+            const modal = document.getElementById(modalId);
+            const openBtn = document.getElementById(openBtnId);
+            const closeBtn = document.getElementById(closeBtnId);
+
+            const showModal = () => {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modal.querySelector('.scale-95').classList.remove('scale-95');
+                }, 10);
+            };
+
+            const hideModal = () => {
+                modal.classList.add('opacity-0');
+                modal.querySelector('div > div').classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            };
+
+            if (openBtn) {
+                openBtn.addEventListener('click', showModal);
+            }
+            closeBtn.addEventListener('click', hideModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    hideModal();
+                }
+            });
+            return { modal, showModal, hideModal };
+        }
+
+        // دالة لإدارة حالة التحميل للأزرار
+        function setLoadingState(button, isLoading) {
+            const text = button.querySelector('.generate-text');
+            const loader = button.querySelector('.loader');
+            if (isLoading) {
+                text.classList.add('hidden');
+                loader.classList.remove('hidden');
+                button.disabled = true;
+            } else {
+                text.classList.remove('hidden');
+                loader.classList.add('hidden');
+                button.disabled = false;
+            }
+        }
+
+        // 1. مودال الأنشطة العلاجية
+        const { modal: remedialModal, showModal: showRemedialModal } = setupModal('remedialModal', 'openRemedialModalBtn', 'closeRemedialModalBtn');
+        const generateRemedialBtn = document.getElementById('generateRemedialBtn');
+        const skillInput = document.getElementById('skillInput');
+        const remedialResult = document.getElementById('remedialResult');
+
+        generateRemedialBtn.addEventListener('click', async () => {
+            const skill = skillInput.value;
+            if (!skill.trim()) {
+                remedialResult.textContent = "الرجاء إدخال وصف للمشكلة أولاً.";
+                remedialResult.classList.remove('hidden');
+                return;
+            }
+
+            setLoadingState(generateRemedialBtn, true);
+            remedialResult.classList.add('hidden');
+
+            const systemPrompt = "أنت مساعد تعليمي خبير للمعلمين في المدارس الثانوية. قدم خطة علاجية موجزة ومبتكرة (5 نقاط كحد أقصى) للمشكلة التي يصفها المعلم. يجب أن تكون النقاط عملية وسهلة التنفيذ داخل الفصل.";
+            const userQuery = `المشكلة: ${skill}`;
+            
+            const result = await callGemini(userQuery, systemPrompt);
+            
+            remedialResult.textContent = result;
+            remedialResult.classList.remove('hidden');
+            setLoadingState(generateRemedialBtn, false);
+        });
+
+        // 2. مودال رسالة ولي الأمر
+        const { modal: parentModal, showModal: showParentModal } = setupModal('parentModal', 'openParentModalBtn', 'closeParentModalBtn');
+        const generateParentMsgBtn = document.getElementById('generateParentMsgBtn');
+        const pointsInput = document.getElementById('pointsInput');
+        const parentResult = document.getElementById('parentResult');
+
+        generateParentMsgBtn.addEventListener('click', async () => {
+            const points = pointsInput.value;
+            if (!points.trim()) {
+                parentResult.textContent = "الرجاء إدخال النقاط الأساسية للرسالة أولاً.";
+                parentResult.classList.remove('hidden');
+                return;
+            }
+
+            setLoadingState(generateParentMsgBtn, true);
+            parentResult.classList.add('hidden');
+
+            const systemPrompt = "أنت معلم متابع خبير في التواصل مع أولياء الأمور. قم بصياغة رسالة احترافية وودودة لولي أمر طالب بناءً على النقاط التالية. ابدأ الرسالة بـ 'ولي أمر الطالب/ـة الكريم/ـة'، واختمها بـ 'مع خالص الشكر والتقدير، المعلم المتابع: عبدالغني نصر النقيب'.";
+            const userQuery = `النقاط الأساسية: ${points}`;
+            
+            const result = await callGemini(userQuery, systemPrompt);
+            
+            parentResult.textContent = result;
+            parentResult.classList.remove('hidden');
+            setLoadingState(generateParentMsgBtn, false);
+        });
+
+        // 3. مودال الأفكار التطويرية
+        const { modal: devModal, showModal: showDevModal } = setupModal('devModal', 'openDevModalBtn', 'closeDevModalBtn');
+        const generateDevIdeasBtn = document.getElementById('generateDevIdeasBtn');
+        const devResult = document.getElementById('devResult');
+
+        generateDevIdeasBtn.addEventListener('click', async () => {
+            setLoadingState(generateDevIdeasBtn, true);
+            devResult.classList.add('hidden');
+
+            const systemPrompt = "أنت خبير في التطوير المهني للمعلمين. قدم 5 أفكار تطويرية مبتكرة وموجزة يمكن لمعلم متابع في مدرسة ثانوية تطبيقها لتحسين أدائه وتأثيره على الطلاب.";
+            const userQuery = "اقترح 5 أفكار تطويرية مهنية للمعلم المتابع.";
+            
+            const result = await callGemini(userQuery, systemPrompt);
+            
+            devResult.textContent = result;
+            devResult.classList.remove('hidden');
+            setLoadingState(generateDevIdeasBtn, false);
+        });
+
+        // 4. مودال أسئلة القدرات
+        const { modal: quduratModal, showModal: showQuduratModal } = setupModal('quduratModal', 'openQuduratModalBtn', 'closeQuduratModalBtn');
+        const generateQuduratBtn = document.getElementById('generateQuduratBtn');
+        const quduratInput = document.getElementById('quduratInput');
+        const quduratResult = document.getElementById('quduratResult');
+
+        generateQuduratBtn.addEventListener('click', async () => {
+            const topic = quduratInput.value;
+            if (!topic.trim()) {
+                quduratResult.textContent = "الرجاء إدخال وصف للأسئلة المطلوبة أولاً.";
+                quduratResult.classList.remove('hidden');
+                return;
+            }
+
+            setLoadingState(generateQuduratBtn, true);
+            quduratResult.classList.add('hidden');
+
+            const systemPrompt = "أنت خبير في صياغة أسئلة اختبار القدرات (Qudurat) للطلاب الثانويين في السعودية. قم بإنشاء أسئلة واضحة ومتنوعة مع إجاباتها بناءً على طلب المعلم.";
+            const userQuery = `أنشئ أسئلة قدرات (مع الإجابات) حول: ${topic}`;
+            
+            const result = await callGemini(userQuery, systemPrompt);
+            
+            quduratResult.textContent = result;
+            quduratResult.classList.remove('hidden');
+            setLoadingState(generateQuduratBtn, false);
+        });
+
+        // 5. مودال الأفكار التحفيزية
+        const { modal: motivationModal, showModal: showMotivationModal } = setupModal('motivationModal', 'openMotivationModalBtn', 'closeMotivationModalBtn');
+        const generateMotivationBtn = document.getElementById('generateMotivationBtn');
+        const motivationResult = document.getElementById('motivationResult');
+
+        generateMotivationBtn.addEventListener('click', async () => {
+            setLoadingState(generateMotivationBtn, true);
+            motivationResult.classList.add('hidden');
+
+            const systemPrompt = "أنت خبير في تحفيز الطلاب. قدم 5 أفكار مبتكرة وقليلة التكلفة يمكن لمعلم استخدامها لمكافأة أو تحفيز فصل دراسي متميز في مدرسة ثانوية.";
+            const userQuery = "اقترح 5 أفكار لتحفيز فصل متميز.";
+            
+            const result = await callGemini(userQuery, systemPrompt);
+            
+            motivationResult.textContent = result;
+            motivationResult.classList.remove('hidden');
+            setLoadingState(generateMotivationBtn, false);
+        });
+
+        // 6. مودال صياغة تقرير للإدارة
+        const { modal: reportModal, showModal: showReportModal } = setupModal('reportModal', 'openReportModalBtn', 'closeReportModalBtn');
+        const generateReportBtn = document.getElementById('generateReportBtn');
+        const reportInput = document.getElementById('reportInput');
+        const reportResult = document.getElementById('reportResult');
+
+        generateReportBtn.addEventListener('click', async () => {
+            const points = reportInput.value;
+            if (!points.trim()) {
+                reportResult.textContent = "الرجاء إدخال النقاط الرئيسية للتقرير أولاً.";
+                reportResult.classList.remove('hidden');
+                return;
+            }
+
+            setLoadingState(generateReportBtn, true);
+            reportResult.classList.add('hidden');
+
+            const systemPrompt = "أنت مساعد إداري للمعلم عبدالغني. مهمتك هي أخذ النقاط الموجزة من المعلم وتحويلها إلى فقرة رسمية ومنسقة لتقرير دوري يُرفع لإدارة المدرسة. حافظ على لغة احترافية وموجزة.";
+            const userQuery = `النقاط الرئيسية للتقرير: ${points}`;
+            
+            const result = await callGemini(userQuery, systemPrompt);
+            
+            reportResult.textContent = result;
+            reportResult.classList.remove('hidden');
+            setLoadingState(generateReportBtn, false);
+        });
+
+        // 7. مودال إضافة بند جديد
+        const { modal: addPlanItemModal, showModal: showAddPlanItemModal, hideModal: hideAddPlanItemModal } = setupModal('addPlanItemModal', 'openAddPlanItemModalBtn', 'closeAddPlanItemModalBtn');
+        const addPlanItemForm = document.getElementById('addPlanItemForm');
+        
+        addPlanItemForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // جلب البيانات من الفورم
+            const title = document.getElementById('itemTitle').value;
+            const indicatorsStr = document.getElementById('itemIndicators').value;
+            const proceduresStr = document.getElementById('itemProcedures').value;
+            const linksStr = document.getElementById('itemLinks').value;
+
+            if (!title) {
+                // استبدل alert بنافذة مخصصة إذا أردت
+                console.error("الرجاء إدخال عنوان للبند."); 
+                return;
+            }
+
+            const id = `plan-item-${crypto.randomUUID()}`;
+            // أيقونة افتراضية للبطاقات الجديدة
+            const defaultIcon = `
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+            `;
+
+            // إنشاء كود البطاقة
+            const cardHTML = createPlanCardHTML(id, title, indicatorsStr, proceduresStr, linksStr, defaultIcon);
+            
+            // إضافة البطاقة للشبكة
+            document.getElementById('planGrid').insertAdjacentHTML('beforeend', cardHTML);
+
+            // إغلاق المودال وإعادة تعيين الفورم
+            hideAddPlanItemModal();
+            addPlanItemForm.reset();
+        });
+
+        // 8. منطق تحرير البند
+        const { modal: editPlanItemModal, showModal: showEditPlanItemModal, hideModal: hideEditPlanItemModal } = setupModal('editPlanItemModal', null, 'closeEditPlanItemModalBtn');
+        const editPlanItemForm = document.getElementById('editPlanItemForm');
+        const planGrid = document.getElementById('planGrid');
+
+        // استخدام تفويض الأحداث للاستماع للنقرات على أزرار التحرير
+        planGrid.addEventListener('click', (e) => {
+            const editBtn = e.target.closest('.edit-plan-item-btn');
+            if (!editBtn) return;
+
+            const card = editBtn.closest('.plan-item-card');
+            if (!card) return;
+
+            // جلب البيانات المخزنة من data-attributes
+            const cardId = card.id;
+            const title = card.dataset.title;
+            const indicators = card.dataset.indicators;
+            const procedures = card.dataset.procedures;
+            const links = card.dataset.links;
+
+            // ملء نافذة التحرير
+            document.getElementById('editCardId').value = cardId;
+            document.getElementById('editItemTitle').value = title;
+            document.getElementById('editItemIndicators').value = indicators;
+            document.getElementById('editItemProcedures').value = procedures;
+            document.getElementById('editItemLinks').value = links;
+
+            // إظهار نافذة التحرير
+            showEditPlanItemModal();
+        });
+
+        // حفظ التعديلات
+        editPlanItemForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // جلب البيانات الجديدة من الفورم
+            const cardId = document.getElementById('editCardId').value;
+            const newTitle = document.getElementById('editItemTitle').value;
+            const newIndicators = document.getElementById('editItemIndicators').value;
+            const newProcedures = document.getElementById('editItemProcedures').value;
+            const newLinks = document.getElementById('editItemLinks').value;
+
+            const cardToUpdate = document.getElementById(cardId);
+            if (!cardToUpdate) return;
+
+            // جلب الأيقونة الأصلية
+            const originalIconSvg = cardToUpdate.dataset.iconSvg;
+
+            // إنشاء كود HTML المحدث للبطاقة
+            const updatedCardHTML = createPlanCardHTML(cardId, newTitle, newIndicators, newProcedures, newLinks, originalIconSvg);
+
+            // استبدال البطاقة القديمة بالجديدة
+            cardToUpdate.outerHTML = updatedCardHTML;
+
+            // إغلاق المودال
+            hideEditPlanItemModal();
+        });
+
+
+        // دالة لإنشاء كود HTML للبطاقة (تُستخدم للإضافة والتحديث)
+        function createPlanCardHTML(id, title, indicatorsStr, proceduresStr, linksStr, iconSvg) {
+            
+            // معالجة المؤشرات
+            const indicatorsList = indicatorsStr.split('\n').filter(Boolean); // .filter(Boolean) لإزالة الأسطر الفارغة
+            let indicatorsSectionHTML = '';
+            if (indicatorsList.length > 0) {
+                const indicatorsListHTML = indicatorsList.map(indicator => `
+                    <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                        <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span class="font-semibold text-gray-700">${indicator.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>
+                    </div>
+                `).join('');
+
+                indicatorsSectionHTML = `
+                    <h3 class="text-lg font-semibold text-brand-red mb-3">مؤشرات الأداء الرئيسية:</h3>
+                    <div class="space-y-3 mb-6">
+                        ${indicatorsListHTML}
+                    </div>
+                `;
+            }
+
+            // معالجة الإجراءات
+            const proceduresList = proceduresStr.split('\n').filter(Boolean);
+            const proceduresListHTML = proceduresList.length > 0 ? proceduresList.map(procedure => `
+                <li class="text-gray-600">${procedure.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</li>
+            `).join('') : '';
+
+            // معالجة الروابط
+            const linksList = linksStr.split('\n').filter(Boolean).map(line => {
+                const parts = line.split(',');
+                // التحقق من أن الرابط يبدأ بـ http لفتحه في نافذة جديدة بأمان
+                let url = (parts[1] || '#').trim();
+                if (!url.startsWith('http://') && !url.startsWith('https://') && url !== '#') {
+                    url = 'https://' + url;
+                }
+                return { 
+                    text: (parts[0] || 'رابط').replace(/</g, "&lt;").replace(/>/g, "&gt;"), 
+                    url: url
+                }; 
+            });
+            
+            const linksListHTML = linksList.length > 0 ? linksList.map(link => `
+                <li>
+                    ${link.text}
+                    <a href="${link.url}" target="_blank" class="text-brand-red hover:text-brand-red/80 hover:underline font-medium inline-flex items-center mr-2">
+                        (رابط)
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                </li>
+            `).join('') : '';
+
+            // تجميع قسم الإجراءات والروابط
+            let proceduresSectionHTML = '';
+             if (proceduresList.length > 0 || linksList.length > 0) {
+                proceduresSectionHTML = `
+                    <div class="border-t pt-4">
+                        <h3 class="text-lg font-semibold text-brand-red mb-3">الإجراءات التنفيذية:</h3>
+                        <ul class="list-disc list-inside space-y-3">
+                            ${proceduresListHTML}
+                            ${linksListHTML}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            // تجنب مشاكل الحقن البسيطة (XSS) في السمات
+            const escapeAttr = (str) => str.replace(/"/g, '&quot;');
+
+            // القالب الكامل للبطاقة
+            return `
+                <div class="bg-white rounded-2xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] overflow-hidden plan-item-card"
+                     id="${id}"
+                     data-title="${escapeAttr(title)}"
+                     data-icon-svg='${iconSvg.replace(/'/g, "&apos;")}'
+                     data-indicators="${escapeAttr(indicatorsStr)}"
+                     data-procedures="${escapeAttr(proceduresStr)}"
+                     data-links="${escapeAttr(linksStr)}">
+                    
+                    <div class="p-5 bg-gray-50 rounded-t-2xl border-b border-gray-200 flex justify-between items-center">
+                        <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                            ${iconSvg}
+                            <h2 class="text-xl font-bold text-brand-red">${title.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</h2>
+                        </div>
+                        <button class="edit-plan-item-btn p-2 rounded-full hover:bg-gray-200 text-brand-red transition-colors" aria-label="تحرير البند">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        ${indicatorsSectionHTML}
+                        ${proceduresSectionHTML}
+                    </div>
+                </div>
+            `;
+        }
+
+    </script>
+
+</body>
+</html>
